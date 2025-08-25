@@ -182,7 +182,7 @@ body {
   }
   .right{
     justify-content: center;
-    padding: 100px 100px 0 100px;
+    padding: 200px 100px 0 100px;
     gap: 70px;
   }
   .search-box{
@@ -206,5 +206,9 @@ body {
     font-weight: 500;
     font-size: 18px;
     color: rgba(255, 255, 255, 1);
+  }
+  .right-content{
+    justify-content: center;
+    width: 100%;
   }
 }

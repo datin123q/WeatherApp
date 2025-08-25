@@ -21,6 +21,14 @@ document.getElementById("cityInput1").addEventListener("keypress", (e) => {
   }
   } ;
 });
+document.getElementById("cityInput").addEventListener("keypress", (e) => {
+  if (e.key === "Enter"){
+    const city = document.getElementById("cityInput1").value.trim();
+    if (city) {
+      getWeather(city);
+  }
+  } ;
+});
 
 async function getWeather(city) {
   try {
@@ -39,14 +47,6 @@ async function getWeather(city) {
     );
     const weatherData = await weatherRes.json();
     console.log(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric&lang=vi`);
-
-    // document.getElementById("weatherResult").innerHTML = `
-    //   <h2>${name}</h2>
-    //   <p>Nhiệt độ: ${weatherData.main.temp}°C</p>
-    //   <p>Thời tiết: ${weatherData.weather[0].description}</p>
-    //   <p>Độ ẩm: ${weatherData.main.humidity}%</p>
-    //   <p>Tốc độ gió: ${weatherData.wind.speed} m/s</p>
-    // `;
     var temp = Math.round(weatherData.main.temp);
     const now = new Date();
     var date = formatDate(now);
