@@ -23,7 +23,7 @@ document.getElementById("cityInput1").addEventListener("keypress", (e) => {
 });
 document.getElementById("cityInput").addEventListener("keypress", (e) => {
   if (e.key === "Enter"){
-    const city = document.getElementById("cityInput1").value.trim();
+    const city = document.getElementById("cityInput").value.trim();
     if (city) {
       getWeather(city);
   }
@@ -50,6 +50,9 @@ async function getWeather(city) {
     var temp = Math.round(weatherData.main.temp);
     const now = new Date();
     var date = formatDate(now);
+    var main = weatherData.weather[0].main;
+    console.log(main);
+    setBackground(main);
     document.getElementById("content").innerHTML = `
       <div class="temp"><p>${temp}°</p></div>
       <div class="country">
@@ -114,6 +117,33 @@ async function getWeather(city) {
     alert("⚠️ Lỗi khi lấy dữ liệu!");
   }
 }
+function setBackground(main) {
+      switch (main) {
+        case "Clear":
+          document.body.style.backgroundImage = "url('assets/clear.png')";
+          break;
+        case "Clouds":
+          document.body.style.backgroundImage = "url('assets/clouds.png')";
+          break;
+        case "Rain":
+        case "Drizzle":
+          document.body.style.backgroundImage = "url('assets/rain.png')";
+          break;
+        case "Thunderstorm":
+          document.body.style.backgroundImage = "url('assets/thunderstorm.png')";
+          break;
+        case "Snow":
+          document.body.style.backgroundImage = "url('assets/snow.png')";
+          break;
+        case "Mist":
+        case "Fog":
+        case "Haze":
+          document.body.style.backgroundImage = "url('assets/mist.png')";
+          break;
+        default:
+          document.body.style.backgroundImage = "url('assets/bg-weather.png')";
+      }
+    }
 function formatDate(date) {
   const hours = String(date.getHours()).padStart(2, "0");
   const minutes = String(date.getMinutes()).padStart(2, "0");
